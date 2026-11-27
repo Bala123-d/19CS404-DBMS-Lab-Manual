@@ -38,123 +38,251 @@ HAVING condition;
 
 **Question 1**
 --
--- Paste Question 1 here
+How many patients have insurance coverage valid in each year?
 
+Sample table:Insurance Table
+
+name               type
+-----------------  ----------
+InsuranceID        INTEGER
+PatientID          INTEGER
+InsuranceCompany   TEXT
+PolicyNumber       TEXT
+PolicyHolder       TEXT
+ValidityPeriod     TEXT
 ```sql
--- Paste your SQL code below for Question 1
+SELECT
+    SUBSTR(ValidityPeriod, 1, 4) AS ValidityYear,
+    COUNT(DISTINCT PatientID) AS TotalPatients
+FROM Insurance
+GROUP BY SUBSTR(ValidityPeriod, 1, 4)
+ORDER BY ValidityYear;
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="1280" height="857" alt="image" src="https://github.com/user-attachments/assets/74aa5243-3336-48b4-bfb4-ad8d1d4cc768" />
 
 **Question 2**
 ---
--- Paste Question 2 here
+How many appointments are scheduled for each doctor?
+
+Sample table:Appointments Table
+
 
 ```sql
--- Paste your SQL code below for Question 2
+SELECT
+    DoctorID,
+    COUNT(AppointmentID) AS TotalAppointments
+FROM Appointments
+GROUP BY DoctorID
+ORDER BY DoctorID;
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="1312" height="872" alt="image" src="https://github.com/user-attachments/assets/eb0d2df9-78f8-44ed-b092-e6cec49a7fbc" />
 
 **Question 3**
 ---
--- Paste Question 3 here
+How many medical records were created in each month?
+
+Sample table:MedicalRecords Table
+
 
 ```sql
--- Paste your SQL code below for Question 3
+SELECT
+    SUBSTR(Date, 1, 7) AS Month,
+    COUNT(RecordID) AS TotalRecords
+FROM MedicalRecords
+GROUP BY SUBSTR(Date, 1, 7)
+ORDER BY Month;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="1320" height="752" alt="image" src="https://github.com/user-attachments/assets/dd430876-9cf7-4e1e-b0a7-cc72a9bfcbff" />
 
 **Question 4**
 ---
--- Paste Question 4 here
+Write a SQL query to find the average length of email addresses (in characters):
 
+Table: customer
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+city        TEXT
+email       TEXT
+phone       INTEGER
 ```sql
--- Paste your SQL code below for Question 4
+SELECT AVG(LENGTH(email)) AS avg_email_length
+FROM customer;
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="1320" height="663" alt="image" src="https://github.com/user-attachments/assets/038f1344-bc2d-440e-8dae-af06e4476db7" />
 
 **Question 5**
 ---
--- Paste Question 5 here
+Write a SQL query to Calculate the average income of the employees with names starting with 'A': 
 
+Table: employee
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+age         INTEGER
+city        TEXT
+income      INTEGER
 ```sql
--- Paste your SQL code below for Question 5
+SELECT AVG(income) AS avg_income
+FROM employee
+WHERE name LIKE 'A%';
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="1301" height="670" alt="image" src="https://github.com/user-attachments/assets/4801ec3c-9d25-4416-87e8-fbabd4d8fe47" />
 
 **Question 6**
 ---
--- Paste Question 6 here
+Write a SQL query to find the total amount of fruits with a unit type of 'LB'.
 
+Note: Inventory attribute contains amount of fruits
+
+Table: fruits
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+unit        TEXT
+inventory   INTEGER
+price       REAL
+ 
 ```sql
--- Paste your SQL code below for Question 6
+SELECT SUM(inventory) AS total
+FROM fruits
+WHERE unit = 'LB';
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="1322" height="665" alt="image" src="https://github.com/user-attachments/assets/7da221ad-52db-43fc-a257-ca1248b5d6dd" />
 
 **Question 7**
 ---
--- Paste Question 7 here
+Write a SQL query to find the number of employees whose age is greater than 32.
+
+Sample table: employee
+
+id
+
+name
+
+age
+
+address
+
+salary
+
+1
+
+Paul
+
+32
+
+California
+
+20000
+
+4
+
+Mark
+
+25
+
+Richtown
+
+65000
+
+5
+
+David
+
+27
+
+Texas
+
+85000
+
 
 ```sql
--- Paste your SQL code below for Question 7
+SELECT COUNT(*) AS COUNT
+FROM employee
+WHERE age > 32;
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="1318" height="675" alt="image" src="https://github.com/user-attachments/assets/857893dd-03b9-4cd1-8a54-9cc7199665d4" />
 
 **Question 8**
 ---
--- Paste Question 8 here
+Write the SQL query that accomplishes the selection of total number of products for each category from the "products" table, and includes only those products where the minimum category ID is less than 3.
 
+Sample table: products
 ```sql
--- Paste your SQL code below for Question 8
+SELECT
+    category_id,
+    COUNT(product_name) AS "count(product_name)"
+FROM products
+GROUP BY category_id
+HAVING MIN(category_id) < 3
+ORDER BY category_id;
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="1318" height="700" alt="image" src="https://github.com/user-attachments/assets/30963746-f2f2-4154-8fd4-02fcf83f5326" />
 
 **Question 9**
 ---
--- Paste Question 9 here
+Write the SQL query that accomplishes the grouping of data by addresses, calculates the sum of salaries for each address, and excludes addresses where the total salary sum is not greater than 2000.
 
+Sample table: customer1
 ```sql
--- Paste your SQL code below for Question 9
+SELECT address, SUM(salary)
+FROM customer1
+GROUP BY address
+HAVING SUM(salary) > 2000;
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="1323" height="783" alt="image" src="https://github.com/user-attachments/assets/9e32c455-2cff-4b7c-8e35-6251aa12d735" />
 
 **Question 10**
 ---
--- Paste Question 10 here
+Write the SQL query that accomplishes the selection of product which has lowest price in each category from the "products" table and includes only those products where the minimum price is less than 10.
 
+Sample table: products
 ```sql
--- Paste your SQL code below for Question 10
+SELECT
+    category_id,
+    MIN(price) AS Price
+FROM products
+GROUP BY category_id
+HAVING MIN(price) < 10;
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="1321" height="705" alt="image" src="https://github.com/user-attachments/assets/d89e2a0b-5bc8-4de0-8b76-5ffa40844c2a" />
 
 
 ## RESULT
