@@ -105,27 +105,39 @@ CREATE TABLE Table_Name (
 
 **Question 1**
 --
--- Paste Question 1 here
+Create a table named Invoices with the following constraints:
+InvoiceID as INTEGER should be the primary key.
+InvoiceDate as DATE.
+Amount as REAL should be greater than 0.
+DueDate as DATE should be greater than the InvoiceDate.
+OrderID as INTEGER should be a foreign key referencing Orders(OrderID).
 
 ```sql
--- Paste your SQL code below for Question 1
+CREATE TABLE Invoices (
+    InvoiceID INTEGER PRIMARY KEY,
+    InvoiceDate DATE,
+    Amount REAL CHECK (Amount > 0),
+    DueDate DATE CHECK (DueDate > InvoiceDate),
+    OrderID INTEGER,
+    FOREIGN KEY (OrderID) REFERENCES Orders(OrderID)
+);
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="1258" height="930" alt="image" src="https://github.com/user-attachments/assets/66f870b2-6cf0-4d2f-942c-c52359cc71ad" />
 
 **Question 2**
 ---
--- Paste Question 2 here
-
+Insert a product with ProductID 104, Name Tablet, and Category Electronics into the Products table, where Price and Stock should use default values.
 ```sql
--- Paste your SQL code below for Question 2
+INSERT INTO Products (ProductID, Name, Category)
+VALUES (104, 'Tablet', 'Electronics');
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="1253" height="905" alt="image" src="https://github.com/user-attachments/assets/0976cde8-517b-4a7b-a51c-67945f38d389" />
 
 **Question 3**
 ---
